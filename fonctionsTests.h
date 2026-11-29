@@ -12,4 +12,5 @@ void test_comparaison_frame3d_vs_frame();
 void test_p2_bool();
 void test_p2d();
 void test_p2e();
+void test_p2f();
 #endif //PROJET_FONCTIONSTESTS_H

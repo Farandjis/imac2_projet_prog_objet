@@ -279,3 +279,102 @@ void test_p2e() {
               << mf2.quality_measure(cible) << std::endl;
 
 }
+
+void test_p2f() {
+    std::cout << "\n=============================================" << std::endl;
+    std::cout << "--- TESTS PARTIE 2 : TEMPLATE FRAME<T, n> ---" << std::endl;
+    std::cout << "=============================================\n" << std::endl;
+
+    // On recrée F1 de la partie 1, mais avec la classe générique
+    Frame<double, 3> f1_gen;
+    std::vector<double> v1_1 = {1.0, 0.0, 0.0};   f1_gen.add(v1_1);
+    std::vector<double> v1_2 = {-1.0, 0.0, 0.0};  f1_gen.add(v1_2);
+    std::vector<double> v1_3 = {0.0, 1.0, 0.0};   f1_gen.add(v1_3);
+    std::vector<double> v1_4 = {0.0, -1.0, 0.0};  f1_gen.add(v1_4);
+    std::vector<double> v1_5 = {0.0, 0.0, 1.0};   f1_gen.add(v1_5);
+    std::vector<double> v1_6 = {0.0, 0.0, -1.0};  f1_gen.add(v1_6);
+
+    // On recrée F2 de la partie 1, avec la classe générique
+    Frame<double, 3> f2_gen;
+    std::vector<double> v2_1 = {1.0, 0.0, 0.0}; f2_gen.add(v2_1);
+    std::vector<double> v2_2 = {0.0, 1.0, 0.0}; f2_gen.add(v2_2);
+    std::vector<double> v2_3 = {0.0, 0.0, 1.0}; f2_gen.add(v2_3);
+    std::vector<double> v2_4 = {-1.0/sqrt(3.0), -1.0/sqrt(3.0), -1.0/sqrt(3.0)}; f2_gen.add(v2_4);
+
+    Frame<double, 3> f3_gen = f1_gen + f2_gen;
+
+    // Les mêmes cibles que dans la partie 1
+    std::vector<double> cible1 = {1.0/sqrt(3.0), 1.0/sqrt(3.0), 1.0/sqrt(3.0)};
+    std::vector<double> cible2 = {1.0 - 1.0/sqrt(3.0), -1.0/sqrt(3.0), -1.0/sqrt(3.0)};
+
+    std::cout << "--- Cible 1 : Comparaison des scores ---" << std::endl;
+    std::cout << "Attendu (F1) : 0.57735  |  Obtenu : " << f1_gen.quality_measure(cible1) << std::endl;
+    std::cout << "Attendu (F2) : 0.57735  |  Obtenu : " << f2_gen.quality_measure(cible1) << std::endl;
+    std::cout << "f3 Obtenu : " << f3_gen.quality_measure(cible1) << std::endl;
+
+    std::cout << "\n--- Cible 2 : Comparaison des scores ---" << std::endl;
+    std::cout << "Attendu (F1) : 0.627963 |  Obtenu : " << f1_gen.quality_measure(cible2) << std::endl;
+    std::cout << "Attendu (F2) : 0.459701 |  Obtenu : " << f2_gen.quality_measure(cible2) << std::endl;
+    std::cout << "f3 Obtenu : " << f3_gen.quality_measure(cible2) << std::endl;
+
+    std::cout << "\n(Si les resultats 'Attendu' et 'Obtenu' sont identiques, ta boucle for de dimension n est validee !)\n" << std::endl;
+
+    std::cout << "\n\n testons maintenant avec minimal frame\n\n" << std::endl;
+
+
+    MinimalFrame<double, 3> minf1_gen = MinimalFrame(f1_gen);
+    MinimalFrame<double, 3> minf2_gen = MinimalFrame(f2_gen);
+    MinimalFrame<double, 3> minf3_gen = MinimalFrame(f3_gen);
+
+    std::cout << "--- Cible 1 : Comparaison des scores ---" << std::endl;
+    std::cout << "Attendu (F1) : 0.57735  |  Obtenu : " << minf1_gen.quality_measure(cible1) / minf1_gen.size()<< std::endl;
+    std::cout << "Attendu (F2) : 0.57735  |  Obtenu : " << minf2_gen.quality_measure(cible1)  / minf2_gen.size() << std::endl;
+    std::cout << "(F3) Obtenu : " << minf3_gen.quality_measure(cible1)  / minf3_gen.size() << std::endl;
+
+    std::cout << "\n--- Cible 2 : Comparaison des scores ---" << std::endl;
+    std::cout << "Attendu (F1) : 0.627963 |  Obtenu : " << minf1_gen.quality_measure(cible2)  / minf1_gen.size() << std::endl;
+    std::cout << "Attendu (F2) : 0.459701 |  Obtenu : " << minf2_gen.quality_measure(cible2)  / minf2_gen.size() << std::endl;
+    std::cout << "(F3)Obtenu : " << minf3_gen.quality_measure(cible2)  / minf3_gen.size() << std::endl;
+
+    std::cout << "\n(Si les resultats 'Attendu' et 'Obtenu' sont identiques, ta boucle for de dimension n est validee !)\n" << std::endl;
+
+Frame<float, 3> f1_f;
+    std::vector<float> fl1_1 = {1.0f, 0.0f, 0.0f};   f1_f.add(fl1_1);
+    std::vector<float> fl1_2 = {-1.0f, 0.0f, 0.0f};  f1_f.add(fl1_2);
+    std::vector<float> fl1_3 = {0.0f, 1.0f, 0.0f};   f1_f.add(fl1_3);
+    std::vector<float> fl1_4 = {0.0f, -1.0f, 0.0f};  f1_f.add(fl1_4);
+    std::vector<float> fl1_5 = {0.0f, 0.0f, 1.0f};   f1_f.add(fl1_5);
+    std::vector<float> fl1_6 = {0.0f, 0.0f, -1.0f};  f1_f.add(fl1_6);
+
+    Frame<float, 3> f2_f;
+    std::vector<float> fl2_1 = {1.0f, 0.0f, 0.0f}; f2_f.add(fl2_1);
+    std::vector<float> fl2_2 = {0.0f, 1.0f, 0.0f}; f2_f.add(fl2_2);
+    std::vector<float> fl2_3 = {0.0f, 0.0f, 1.0f}; f2_f.add(fl2_3);
+    std::vector<float> fl2_4 = {-1.0f/std::sqrt(3.0f), -1.0f/std::sqrt(3.0f), -1.0f/std::sqrt(3.0f)}; f2_f.add(fl2_4);
+
+    Frame<float, 3> f3_f = f1_f + f2_f;
+
+    MinimalFrame<float, 3> mf1_f(f1_f);
+    MinimalFrame<float, 3> mf2_f(f2_f);
+    MinimalFrame<float, 3> mf3_f(f3_f);
+
+    std::vector<float> cible1_f = {1.0f/std::sqrt(3.0f), 1.0f/std::sqrt(3.0f), 1.0f/std::sqrt(3.0f)};
+    std::vector<float> cible2_f = {1.0f - 1.0f/std::sqrt(3.0f), -1.0f/std::sqrt(3.0f), -1.0f/std::sqrt(3.0f)};
+
+    std::cout << "\n--- [FLOAT] CIBLE 1 ---" << std::endl;
+    std::cout << "MF1 -> Brute : " << mf1_f.quality_measure(cible1_f) << " | Norm : " << mf1_f.quality_measure(cible1_f) / mf1_f.size() << std::endl;
+    std::cout << "MF2 -> Brute : " << mf2_f.quality_measure(cible1_f) << " | Norm : " << mf2_f.quality_measure(cible1_f) / mf2_f.size() << std::endl;
+    std::cout << "MF3 -> Brute : " << mf3_f.quality_measure(cible1_f) << " | Norm : " << mf3_f.quality_measure(cible1_f) / mf3_f.size() << std::endl;
+
+    std::cout << "\n--- [FLOAT] CIBLE 2 ---" << std::endl;
+    std::cout << "MF1 -> Brute : " << mf1_f.quality_measure(cible2_f) << " | Norm : " << mf1_f.quality_measure(cible2_f) / mf1_f.size() << std::endl;
+    std::cout << "MF2 -> Brute : " << mf2_f.quality_measure(cible2_f) << " | Norm : " << mf2_f.quality_measure(cible2_f) / mf2_f.size() << std::endl;
+    std::cout << "MF3 -> Brute : " << mf3_f.quality_measure(cible2_f) << " | Norm : " << mf3_f.quality_measure(cible2_f) / mf3_f.size() << std::endl;
+
+    /*
+     *Ca ne change pas les scores non normalisé (vu qu'on prend le max qui reste le même, même sans les doublons,
+     *par contre, les scores normalisés sont plus fiable
+     */
+
+}
+
