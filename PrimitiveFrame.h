@@ -10,6 +10,20 @@
 #include <numeric>
 #include "MinimalFrame.h"
 
+class AddPrimitiveFrameException : public std::exception {
+private:
+    std::string m_what;
+
+public:
+    AddPrimitiveFrameException(const std::string& message) noexcept : m_what(message) {
+
+    }
+
+    const char* what() const noexcept override {
+        return m_what.c_str();
+    }
+};
+
 // 1. Fonction utilitaire libre (Question 3.a)
 inline void turn_primitive(std::vector<int> & v) {
     // calcul du PGCD + division
@@ -77,7 +91,10 @@ class PrimitiveFrame : public Frame<int, n> {
 
         for (int x : v) {
             if (std::abs(x) > val_max) {
-                return; // Rejeté : dépasse val_max
+                throw AddPrimitiveFrameException(
+                    "Erreur : l'une des valeurs du vecteur (" + std::to_string(x) +
+                    ") dépasse la limite de [-" + std::to_string(val_max) + "; " + std::to_string(val_max) + "]."
+                );
             }
         }
 
