@@ -16,4 +16,5 @@ void test_p2f();
 void test_p2g();
 void test_p3a();
 void test_p3bc();
+void test_p3de();
 #endif //PROJET_FONCTIONSTESTS_H

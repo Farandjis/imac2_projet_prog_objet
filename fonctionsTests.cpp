@@ -491,3 +491,51 @@ void test_p3bc() {
     std::cout << "Test 4 (Qualite heritee) -> Attendu : 1.0 | Obtenu : "
               << pf.quality_measure(cible) << std::endl;
 }
+
+
+void test_p3de() {
+    std::cout << "\n============================================================" << std::endl;
+    std::cout << "--- TESTS PARTIE 3.d & 3.e : EXCEPTION & APPLICATION 2D ---" << std::endl;
+    std::cout << "============================================================\n" << std::endl;
+
+    // --- TEST 3.d : AddPrimitiveFrameException ---
+    PrimitiveFrame<2> pf_test(3);
+    std::vector<int> v_grand = {4, 1}; // Primitif, mais 4 > val_max (3)
+    try {
+        pf_test.add(v_grand);
+        std::cout << "Test 3.d -> ERREUR : exception non levee !" << std::endl;
+    } catch (const AddPrimitiveFrameException& e) {
+        std::cout << "Test 3.d -> Exception bien attrapee : " << e.what() << std::endl;
+    }
+
+    // --- TEST 3.e : Plus grande PrimitiveFrame<2> avec val_max = 3 vs F6 ---
+
+    PrimitiveFrame<2> primiFrame(3);
+
+    for (int i = -3; i <= 3; ++i ) {
+        for (int j = -3; j <= 3; ++j ) {
+            if (!(i == 0 and j == 0)) {
+                std::vector<int> victor = {i, j}; // il s'appel Victor notre vecteur car je l'ai décidé
+                primiFrame.add(victor);
+            }
+        }
+    }
+
+
+    PrimitiveFrame<2> f6(3);
+    std::vector<int> f6_1 = {1, 0};  f6.add(f6_1);
+    std::vector<int> f6_2 = {-1, 0}; f6.add(f6_2);
+    std::vector<int> f6_3 = {0, 1};  f6.add(f6_3);
+    std::vector<int> f6_4 = {0, -1}; f6.add(f6_4);
+
+    std::vector<int> cible = {-2, 2};
+
+    std::cout << "\nTaille de pf_max (attendue : 32) : " << primiFrame.size() << std::endl;
+    std::cout << "pf_max -> Qualite brute : " << primiFrame.quality_measure(cible)
+              << " | Normalisee : " << primiFrame.quality_measure(cible) / primiFrame.size() << std::endl;
+
+    std::cout << "F6     -> Qualite brute : " << f6.quality_measure(cible)
+              << " | Normalisee : " << f6.quality_measure(cible) / f6.size() << std::endl;
+
+
+}
