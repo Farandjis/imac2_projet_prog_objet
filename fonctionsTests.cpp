@@ -378,3 +378,35 @@ Frame<float, 3> f1_f;
 
 }
 
+
+void test_p2g() {
+    std::cout << "\n=======================================================" << std::endl;
+    std::cout << "--- TESTS PARTIE 2.g  ---" << std::endl;
+    std::cout << "=======================================================\n" << std::endl;
+
+    Frame<bool, 4> f4;
+    std::vector<bool> v4_1 = {true, false, false, false};  f4.add(v4_1);
+    std::vector<bool> v4_2 = {false, true, false, false};  f4.add(v4_2);
+    std::vector<bool> v4_3 = {false, false, true, false};  f4.add(v4_3);
+    std::vector<bool> v4_4 = {false, false, false, true};  f4.add(v4_4);
+
+    Frame<bool, 4> f5;
+    std::vector<bool> v5_1 = {true, false, true, false};   f5.add(v5_1);
+    std::vector<bool> v5_2 = {false, true, false, true};   f5.add(v5_2);
+
+    std::vector<bool> cible = {true, true, false, false};
+
+
+    std::cout << "F4 -> Brute : " << f4.quality_measure_bool(cible)
+                  << " | Normalisee : " << f4.quality_measure_bool(cible) / f4.size() << std::endl;
+
+    std::cout << "F5 -> Brute : " << f5.quality_measure_bool(cible)
+              << " | Normalisee : " << f5.quality_measure_bool(cible) / f5.size() << std::endl;
+
+
+    /*F4 -> Brute : 0.5 | Normalisee : 0.125
+    F5 -> Brute : 0.333333 | Normalisee : 0.166667
+
+    oui, la mesure qualité normalisée est différente
+    */
+}
