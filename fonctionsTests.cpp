@@ -10,6 +10,7 @@
 #include "fonctionsTests.h"
 
 #include "MinimalFrame.h"
+#include "PrimitiveFrame.h"
 
 int test_p1f() {
     Frame3D f1;
@@ -409,4 +410,84 @@ void test_p2g() {
 
     oui, la mesure qualité normalisée est différente
     */
+}
+
+void test_p3a() {
+    std::cout << "\n=======================================================" << std::endl;
+    std::cout << "--- TESTS PARTIE 3.a : FONCTION turn_primitive() ---" << std::endl;
+    std::cout << "=======================================================\n" << std::endl;
+
+    auto afficher = [](const std::string& label, const std::vector<int>& v) {
+        std::cout << label << " -> Obtenu : { ";
+        for (size_t i = 0; i < v.size(); ++i) {
+            std::cout << v[i] << (i + 1 < v.size() ? ", " : " ");
+        }
+        std::cout << "}" << std::endl;
+    };
+
+    // Test 1 : Vecteur réductible avec positifs et négatifs (PGCD = 2)
+    std::vector<int> v1 = {4, -6, 2};
+    turn_primitive(v1);
+    afficher("Test 1 ({4, -6, 2})    | Attendu : { 2, -3, 1 }", v1);
+
+    // Test 2 : Vecteur déjà primitif (PGCD = 1)
+    std::vector<int> v2 = {4, -6, 2, 3};
+    turn_primitive(v2);
+    afficher("Test 2 ({4, -6, 2, 3}) | Attendu : { 4, -6, 2, 3 }", v2);
+
+    // Test 3 : Vecteur contenant un zéro (PGCD = 5)
+    std::vector<int> v3 = {0, -15, 10};
+    turn_primitive(v3);
+    afficher("Test 3 ({0, -15, 10})  | Attendu : { 0, -3, 2 }", v3);
+
+    // Test 4 : Vecteur nul (vérifie qu'il n'y a pas de division par zéro si PGCD = 0)
+    std::vector<int> v4 = {0, 0, 0};
+    turn_primitive(v4);
+    afficher("Test 4 ({0, 0, 0})     | Attendu : { 0, 0, 0 }", v4);
+}
+
+void test_p3bc() {
+    std::cout << "\n============================================================" << std::endl;
+    std::cout << "--- TESTS PARTIE 3.b & 3.c : CLASSE PrimitiveFrame<n> ---" << std::endl;
+    std::cout << "============================================================\n" << std::endl;
+
+    // Création d'une trame primitive en 3D avec val_max = 3
+    PrimitiveFrame<3> pf(3);
+
+    // --- TEST 1 : Simplification automatique (turn_primitive) et filtrage des doublons ---
+    std::vector<int> v1 = {4, -6, 2};   // Réduit en {2, -3, 1} -> max = 3 <= 3 (Accepté)
+    std::vector<int> v2 = {6, -9, 3};   // Réduit en {2, -3, 1} -> doublon déguisé de v1 (Ignoré par MinimalFrame)
+    std::vector<int> v3 = {0, 5, -10};  // Réduit en {0, 1, -2} -> max = 2 <= 3 (Accepté)
+
+    pf.add(v1);
+    pf.add(v2);
+    pf.add(v3);
+
+    std::cout << "Test 1 (Simplification + doublons) -> Taille attendue : 2 | Obtenue : "
+              << pf.size() << std::endl;
+
+    // --- TEST 2 : Rejet d'un vecteur dépassant val_max ---
+    // {4, 1, 0} est déjà primitif, mais 4 > val_max (3) : doit être bloqué
+    std::vector<int> v_trop_grand = {4, 1, 0};
+    try {
+        pf.add(v_trop_grand);
+        std::cout << "Test 2 (Depassement val_max) -> Vecteur ignore." << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << "Test 2 (Depassement val_max) -> Exception attrapee : " << e.what() << std::endl;
+    }
+    std::cout << "   -> Taille apres rejet (attendue : 2) : " << pf.size() << std::endl;
+
+    // --- TEST 3 : Vérification de la dimension (AddFrameException) ---
+    std::vector<int> v_mauvaise_dim = {1, 2}; // Taille 2 au lieu de 3
+    try {
+        pf.add(v_mauvaise_dim);
+        std::cout << "Test 3 (Dimension) -> ERREUR : aucune exception levee !" << std::endl;
+    } catch (const AddFrameException& e) {
+        std::cout << "Test 3 (Dimension) -> AddFrameException bien levee : " << e.what() << std::endl;
+    }
+
+    // --- TEST 4 : Mesure de qualité héritée ---
+    std::vector<int> cible = {0, 1, -2}; // Alignée exactement sur v3 réduit
+    std::cout << "Test 4 (Qualite heritee) -> Attendu : 1.0 | Obtenu : "
+              << pf.quality_measure(cible) << std::endl;
 }
